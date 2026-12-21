@@ -1,0 +1,28 @@
+# 依存の更新 PR を Dependabot に出させる。
+# cargo: 週 1 回、Cargo.lock の範囲内で上がるものをまとめて 1 本の PR にする。
+#        脆弱性の修正版は、リポジトリの「Dependabot security updates」が別に、すぐ PR を出す。
+# github-actions: SHA で固定したアクションも、SHA と版のコメントをいっしょに上げてくれる。
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+      time: "09:00"
+      timezone: Asia/Tokyo
+    groups:
+      cargo-patch-minor:
+        update-types: [minor, patch]
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+      time: "09:00"
+      timezone: Asia/Tokyo
+    groups:
+      actions:
+        patterns: ["*"]
